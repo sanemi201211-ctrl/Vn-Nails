@@ -1,0 +1,2901 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="rose">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Студия маникюра Vn_nails — г. Клин</title>
+  <meta name="description" content="Студия маникюра Vn_nails в городе Клин (ул. Чайковского, 25/1). Маникюр без покрытия, маникюр с покрытием и наращивание ногтей. Приём по предварительной записи.">
+  <meta name="theme-color" content="#FDF7F8">
+
+  <!-- Минималистичный встроенный SVG-favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23141112'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-style='italic' font-size='30' fill='%23FDF7F8'%3EVn%3C/text%3E%3Ccircle cx='49' cy='17' r='4' fill='%23D87A92'/%3E%3C/svg%3E">
+
+  <!-- Подключение Google Fonts с поддержкой кириллицы -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Mono:wght@400;500&family=Jost:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       1. ДИЗАЙН-ТОКЕНЫ И ДВЕ ФИРМЕННЫЕ ПАЛИТРЫ (SILK ROSE ↔ MONOCHROME NOIR)
+       ========================================================================== */
+    :root,
+    html[data-theme="rose"] {
+      --bg-base: #FDF7F8;
+      --bg-surface: #FFFFFF;
+      --bg-soft: #F7E8EC;
+      --bg-glass: rgba(255, 255, 255, 0.74);
+      --bg-glass-strong: rgba(255, 255, 255, 0.88);
+      --glass-blur: blur(22px) saturate(150%);
+      --border-subtle: rgba(212, 134, 152, 0.24);
+      --border-hover: rgba(18, 16, 17, 0.35);
+      --text-primary: #141112;
+      --text-secondary: #5E5357;
+      --accent-main: #D87A92;
+      --accent-contrast: #141112;
+      --accent-contrast-text: #FFFFFF;
+      --accent-glow: rgba(216, 122, 146, 0.22);
+      --cloud-1: rgba(216, 122, 146, 0.22);
+      --cloud-2: rgba(244, 206, 217, 0.48);
+      --shadow-soft: 0 18px 48px -16px rgba(180, 108, 127, 0.16);
+      --shadow-card: 0 24px 60px -24px rgba(20, 17, 18, 0.12);
+      --spotlight-color: rgba(216, 122, 146, 0.16);
+      --veil-color: #FDF7F8;
+      --map-filter: saturate(0.72) contrast(0.96) brightness(1.03) sepia(0.08) hue-rotate(312deg);
+    }
+
+    html[data-theme="mono"] {
+      --bg-base: #0B0B0C;
+      --bg-surface: #141416;
+      --bg-soft: #1C1C20;
+      --bg-glass: rgba(20, 20, 22, 0.76);
+      --bg-glass-strong: rgba(20, 20, 22, 0.92);
+      --glass-blur: blur(22px);
+      --border-subtle: rgba(255, 255, 255, 0.11);
+      --border-hover: rgba(255, 255, 255, 0.42);
+      --text-primary: #FFFFFF;
+      --text-secondary: #A3A3AB;
+      --accent-main: #FFFFFF;
+      --accent-contrast: #FFFFFF;
+      --accent-contrast-text: #0B0B0C;
+      --accent-glow: rgba(255, 255, 255, 0.12);
+      --cloud-1: rgba(255, 255, 255, 0.08);
+      --cloud-2: rgba(163, 163, 171, 0.09);
+      --shadow-soft: 0 20px 54px -18px rgba(0, 0, 0, 0.65);
+      --shadow-card: 0 26px 64px -24px rgba(0, 0, 0, 0.8);
+      --spotlight-color: rgba(255, 255, 255, 0.11);
+      --veil-color: #0B0B0C;
+      --map-filter: grayscale(1) invert(0.92) contrast(1.06) brightness(0.92);
+    }
+
+    :root {
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'Fira Mono', ui-monospace, monospace;
+      --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+      --theme-transition: 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      --radius-sm: 14px;
+      --radius-md: 22px;
+      --radius-lg: 28px;
+      --radius-pill: 999px;
+      --container-max: 1200px;
+      --header-h: 78px;
+    }
+
+    /* ==========================================================================
+       2. БАЗОВЫЙ СБРОС И ТИПОГРАФИКА
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color var(--theme-transition), color var(--theme-transition);
+    }
+
+    body {
+      min-height: 100svh;
+      overflow-x: clip;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      position: relative;
+      transition: background-color var(--theme-transition), color var(--theme-transition);
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-main);
+      outline-offset: 3px;
+      border-radius: 8px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: clamp(18px, 4vw, 40px);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    /* ==========================================================================
+       3. ШЁЛКОВАЯ ВУАЛЬ, ПРОГРЕСС СКРОЛЛА И ФОНОВАЯ АТМОСФЕРА
+       ========================================================================== */
+    .page-veil {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at 50% 40%, var(--bg-surface) 0%, var(--veil-color) 100%);
+      pointer-events: none;
+      opacity: 1;
+      transition: opacity 0.55s var(--ease-spring), visibility 0.55s;
+    }
+
+    .page-veil.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      z-index: 1000;
+      pointer-events: none;
+      background: transparent;
+    }
+
+    .scroll-progress__bar {
+      height: 100%;
+      width: 100%;
+      transform-origin: left center;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, var(--accent-main), var(--accent-contrast));
+      transition: background var(--theme-transition);
+      will-change: transform;
+    }
+
+    .ambient-clouds {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .ambient-cloud {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      will-change: transform;
+      transition: background var(--theme-transition);
+    }
+
+    .ambient-cloud--1 {
+      width: min(68vw, 680px);
+      height: min(68vw, 680px);
+      top: -14%;
+      right: -10%;
+      background: radial-gradient(circle, var(--cloud-1) 0%, transparent 70%);
+      animation: driftOne 22s ease-in-out infinite alternate;
+    }
+
+    .ambient-cloud--2 {
+      width: min(62vw, 620px);
+      height: min(62vw, 620px);
+      bottom: -16%;
+      left: -12%;
+      background: radial-gradient(circle, var(--cloud-2) 0%, transparent 72%);
+      animation: driftTwo 26s ease-in-out infinite alternate;
+    }
+
+    @keyframes driftOne {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(-6vw, 8vh, 0) scale(1.1); }
+    }
+
+    @keyframes driftTwo {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(7vw, -7vh, 0) scale(1.08); }
+    }
+
+    /* ==========================================================================
+       4. КНОПКИ И ДИАГОНАЛЬНЫЙ ГЛЯНЦЕВЫЙ БЛИК
+       ========================================================================== */
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 26px;
+      border-radius: var(--radius-pill);
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      transition:
+        transform 0.3s var(--ease-spring),
+        background-color var(--theme-transition),
+        border-color var(--theme-transition),
+        color var(--theme-transition),
+        box-shadow 0.35s var(--ease-spring);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn--primary {
+      background-color: var(--accent-contrast);
+      color: var(--accent-contrast-text);
+      border: 1px solid transparent;
+      box-shadow: 0 10px 28px -10px var(--accent-glow);
+    }
+
+    .btn--primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px -12px var(--accent-glow);
+    }
+
+    .btn--sheen::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -75%;
+      width: 50%;
+      height: 200%;
+      background: linear-gradient(
+        115deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.38) 50%,
+        transparent 100%
+      );
+      transform: skewX(-24deg);
+      transition: left 0.7s var(--ease-spring);
+      pointer-events: none;
+    }
+
+    html[data-theme="mono"] .btn--sheen::after {
+      background: linear-gradient(
+        115deg,
+        transparent 0%,
+        rgba(20, 20, 22, 0.28) 50%,
+        transparent 100%
+      );
+    }
+
+    .btn--sheen:hover::after {
+      left: 135%;
+    }
+
+    .btn--glass {
+      background: var(--bg-glass);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+    }
+
+    .btn--glass:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .btn--soft {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+    }
+
+    .btn--soft:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn--sm {
+      padding: 10px 18px;
+      font-size: 14px;
+    }
+
+    .btn--full {
+      width: 100%;
+    }
+
+    /* ==========================================================================
+       5. БЛОК 1: ПЛАВАЮЩАЯ СТЕКЛЯННАЯ ШАПКА + SCROLL SPY + ПЕРЕКЛЮЧАТЕЛЬ ТЕМЫ
+       ========================================================================== */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 900;
+      padding: 14px 0;
+      transition: padding 0.35s var(--ease-spring);
+    }
+
+    .header.is-scrolled {
+      padding: 10px 0;
+    }
+
+    .header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-glass);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 8px 30px -14px rgba(0, 0, 0, 0.08);
+      transition:
+        background-color var(--theme-transition),
+        border-color var(--theme-transition),
+        box-shadow 0.35s var(--ease-spring);
+    }
+
+    .header.is-scrolled .header__inner {
+      background: var(--bg-glass-strong);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand__name {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .brand__name em {
+      font-style: italic;
+      font-weight: 500;
+      color: var(--accent-main);
+      transition: color var(--theme-transition);
+    }
+
+    /* Аккуратный, визуально лёгкий символ «_» без утяжеления композиции */
+    .brand-underscore {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-style: normal;
+      font-weight: 400;
+      font-size: 0.7em;
+      opacity: 0.56;
+      transform: translateY(-0.12em);
+      margin-inline: 0.04em;
+      letter-spacing: 0;
+    }
+
+    .brand__city {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-secondary);
+      padding-left: 10px;
+      border-left: 1px solid var(--border-subtle);
+      transition: color var(--theme-transition), border-color var(--theme-transition);
+    }
+
+    .nav {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav__link {
+      position: relative;
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.25s ease;
+    }
+
+    .nav__link:hover,
+    .nav__link.is-active {
+      color: var(--text-primary);
+    }
+
+    .nav__indicator {
+      position: absolute;
+      bottom: 2px;
+      left: 0;
+      height: 2px;
+      width: 0;
+      border-radius: 2px;
+      background: var(--accent-main);
+      transition:
+        transform 0.38s var(--ease-spring),
+        width 0.38s var(--ease-spring),
+        opacity 0.25s ease,
+        background-color var(--theme-transition);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .header__actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .theme-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-soft);
+      border: 1px solid var(--border-subtle);
+      transition: background-color var(--theme-transition), border-color var(--theme-transition);
+    }
+
+    .theme-pill__opt {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .theme-pill__opt.is-active {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      box-shadow: 0 2px 10px -2px rgba(0, 0, 0, 0.12);
+    }
+
+    .theme-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .theme-dot--rose {
+      background: linear-gradient(135deg, #D87A92, #F4C4D0);
+    }
+
+    .theme-dot--mono {
+      background: linear-gradient(135deg, #141416 50%, #FFFFFF 50%);
+      border: 1px solid rgba(128, 128, 128, 0.35);
+    }
+
+    .burger {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-subtle);
+      transition: background-color var(--theme-transition), border-color var(--theme-transition);
+    }
+
+    .burger__line {
+      width: 18px;
+      height: 1.6px;
+      background: var(--text-primary);
+      border-radius: 2px;
+      transition: transform 0.35s var(--ease-spring), background-color var(--theme-transition);
+    }
+
+    .burger[aria-expanded="true"] .burger__line:first-child {
+      transform: translateY(3.8px) rotate(45deg);
+    }
+
+    .burger[aria-expanded="true"] .burger__line:last-child {
+      transform: translateY(-3.8px) rotate(-45deg);
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 880;
+      background: var(--bg-glass-strong);
+      backdrop-filter: blur(28px) saturate(160%);
+      -webkit-backdrop-filter: blur(28px) saturate(160%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 104px 24px 36px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-12px);
+      transition: opacity 0.4s var(--ease-spring), transform 0.4s var(--ease-spring), visibility 0.4s;
+    }
+
+    .mobile-drawer.is-open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .mobile-drawer__nav {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mobile-drawer__link {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      font-weight: 500;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mobile-drawer__footer {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-top: 24px;
+    }
+
+    .mobile-drawer__phone {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 500;
+    }
+
+    .mobile-drawer__address {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       6. БЛОК 2: РЕДАКЦИОННЫЙ ПЕРВЫЙ ЭКРАН (HERO)
+       ========================================================================== */
+    .hero {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: calc(var(--header-h) + 46px) 0 48px;
+      position: relative;
+    }
+
+    .hero__content {
+      max-width: 880px;
+      margin-inline: auto;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-glass);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--border-subtle);
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 28px;
+      transition: background-color var(--theme-transition), border-color var(--theme-transition), color var(--theme-transition);
+    }
+
+    .status-pill__dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-main);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .status-pill__dot::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent-main);
+      animation: pulseDot 2.2s ease-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0% { transform: scale(0.7); opacity: 0.9; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+
+    .hero__title {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+      font-size: clamp(42px, 7.2vw, 88px);
+      margin-bottom: 0;
+    }
+
+    .hero__title-top {
+      display: block;
+      font-size: clamp(28px, 4.4vw, 54px);
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .hero__title-brand {
+      display: inline-block;
+      font-style: italic;
+      font-weight: 500;
+      line-height: 1.02;
+    }
+
+    /* Отдельный блочный контейнер для декоративной SVG-дуги под заголовком */
+    .hero__flourish-wrap {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      margin-top: 18px;
+      margin-bottom: 24px;
+      pointer-events: none;
+    }
+
+    .hero__flourish {
+      display: block;
+      width: min(270px, 70vw);
+      height: 14px;
+      color: var(--accent-main);
+      transition: color var(--theme-transition);
+    }
+
+    .hero__subtitle {
+      max-width: 640px;
+      font-size: clamp(16px, 1.9vw, 19px);
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-bottom: 34px;
+      transition: color var(--theme-transition);
+    }
+
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 54px;
+    }
+
+    .hero__facts {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: auto;
+    }
+
+    .fact-card {
+      padding: 20px 22px;
+      border-radius: var(--radius-md);
+      background: var(--bg-glass);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--border-subtle);
+      text-align: left;
+      transition:
+        background-color var(--theme-transition),
+        border-color var(--theme-transition),
+        transform 0.35s var(--ease-spring);
+    }
+
+    .fact-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+    }
+
+    .fact-card__title {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .fact-card__desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* ==========================================================================
+       7. ОБЩИЕ СТИЛИ СЕКЦИЙ И КАСКАДНОГО ПОЯВЛЕНИЯ (REVEAL)
+       ========================================================================== */
+    .section {
+      padding: clamp(64px, 8vw, 112px) 0;
+      position: relative;
+    }
+
+    .section__head {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: clamp(32px, 4.5vw, 52px);
+      max-width: 680px;
+    }
+
+    .section__eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent-main);
+      transition: color var(--theme-transition);
+    }
+
+    .section__title {
+      font-family: var(--font-serif);
+      font-size: clamp(30px, 4.2vw, 48px);
+      font-weight: 500;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+    }
+
+    .section__lead {
+      font-size: 16px;
+      color: var(--text-secondary);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px) scale(0.985);
+      transition: opacity 0.75s var(--ease-spring), transform 0.75s var(--ease-spring);
+      transition-delay: var(--delay, 0ms);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* ==========================================================================
+       8. БЛОК 3: ВИТРИНА УСЛУГ (SPOTLIGHT HOVER + 3D TILT)
+       ========================================================================== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      perspective: 1000px;
+    }
+
+    .service-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 310px;
+      padding: 30px 28px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-glass);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--border-subtle);
+      text-align: left;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition:
+        transform 0.35s var(--ease-spring),
+        border-color var(--theme-transition),
+        background-color var(--theme-transition),
+        box-shadow 0.4s var(--ease-spring);
+    }
+
+    .service-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        420px circle at var(--mx, 50%) var(--my, 50%),
+        var(--spotlight-color),
+        transparent 62%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .service-card:hover::before {
+      opacity: 1;
+    }
+
+    .service-card:hover {
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow-card);
+    }
+
+    .service-card__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 36px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .service-card__index {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--accent-main);
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-soft);
+      border: 1px solid var(--border-subtle);
+      transition: color var(--theme-transition), background-color var(--theme-transition), border-color var(--theme-transition);
+    }
+
+    .service-card__icon {
+      width: 44px;
+      height: 44px;
+      color: var(--text-primary);
+      opacity: 0.85;
+      transition: transform 0.4s var(--ease-spring), color var(--theme-transition);
+    }
+
+    .service-card:hover .service-card__icon {
+      transform: scale(1.08);
+      color: var(--accent-main);
+    }
+
+    .service-card__body {
+      position: relative;
+      z-index: 1;
+      margin-bottom: 28px;
+    }
+
+    .service-card__title {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 600;
+      line-height: 1.22;
+      margin-bottom: 14px;
+    }
+
+    .service-card__pricing {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 12px;
+      margin-bottom: 6px;
+    }
+
+    .service-card__price {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .service-card__time {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-soft);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      transition: background-color var(--theme-transition), border-color var(--theme-transition), color var(--theme-transition);
+    }
+
+    .service-card__meta {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .service-card__footer {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .service-card__footer-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .service-card__arrow {
+      display: inline-block;
+      transition: transform 0.35s var(--ease-spring);
+    }
+
+    .service-card:hover .service-card__arrow {
+      transform: translateX(5px);
+    }
+
+    /* Стеклянная плашка-дополнение про дизайн под каталогом услуг */
+    .design-banner {
+      margin-top: 22px;
+      padding: 18px 26px;
+      border-radius: var(--radius-md);
+      background: var(--bg-glass);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      transition: background-color var(--theme-transition), border-color var(--theme-transition);
+    }
+
+    .design-banner__main {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .design-banner__icon {
+      color: var(--accent-main);
+      flex-shrink: 0;
+      transition: color var(--theme-transition);
+    }
+
+    .design-banner__price {
+      font-family: var(--font-mono);
+      font-weight: 500;
+      color: var(--accent-main);
+    }
+
+    .design-banner__note {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       9. БЛОК 4: ИНТЕРАКТИВНЫЙ ГИД «СПОСОБЫ ЗАПИСИ» (SPLIT-ПЕРЕКЛЮЧАТЕЛЬ)
+       ========================================================================== */
+    .booking-split {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .booking-tabs {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 10px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-glass);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--border-subtle);
+      transition: background-color var(--theme-transition), border-color var(--theme-transition);
+    }
+
+    .booking-tabs__indicator {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      top: 10px;
+      height: 68px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-soft);
+      transition:
+        transform 0.42s var(--ease-spring),
+        height 0.42s var(--ease-spring),
+        width 0.42s var(--ease-spring),
+        background-color var(--theme-transition),
+        border-color var(--theme-transition);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .booking-tab {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 22px;
+      border-radius: var(--radius-md);
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-align: left;
+      transition: color 0.3s ease;
+    }
+
+    .booking-tab.is-active,
+    .booking-tab:hover {
+      color: var(--text-primary);
+    }
+
+    .booking-tab__num {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--accent-main);
+      margin-right: 10px;
+    }
+
+    .booking-panel {
+      position: relative;
+      padding: clamp(26px, 4vw, 44px);
+      border-radius: var(--radius-lg);
+      background: var(--bg-glass);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: 1fr 180px;
+      gap: 28px;
+      align-items: center;
+      overflow: hidden;
+      transition: background-color var(--theme-transition), border-color var(--theme-transition);
+    }
+
+    .booking-panel__content {
+      transition: opacity 0.28s ease, transform 0.35s var(--ease-spring);
+    }
+
+    .booking-panel__content.is-switching {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    .booking-panel__badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent-main);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 12px;
+    }
+
+    .booking-panel__phone {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: clamp(22px, 3vw, 34px);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+      transition: color 0.25s ease;
+    }
+
+    .booking-panel__heading {
+      font-family: var(--font-serif);
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 500;
+      line-height: 1.18;
+      margin-bottom: 12px;
+    }
+
+    .booking-panel__subphone {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--accent-main);
+      margin-bottom: 14px;
+    }
+
+    .booking-panel__phone:hover {
+      color: var(--accent-main);
+    }
+
+    .booking-panel__desc {
+      font-size: 16px;
+      color: var(--text-secondary);
+      max-width: 480px;
+      margin-bottom: 26px;
+    }
+
+    .booking-panel__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .booking-panel__art {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-main);
+      opacity: 0.9;
+      transition: opacity 0.28s ease, transform 0.35s var(--ease-spring), color var(--theme-transition);
+    }
+
+    .booking-panel__art.is-switching {
+      opacity: 0;
+      transform: scale(0.92);
+    }
+
+    /* ==========================================================================
+       10. БЛОК 5: ЧАСТЫЕ ВОПРОСЫ (ПЛАВНЫЕ АККОРДЕОНЫ)
+       ========================================================================== */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 880px;
+    }
+
+    .faq-item {
+      border-radius: var(--radius-md);
+      background: var(--bg-glass);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--border-subtle);
+      transition: background-color var(--theme-transition), border-color var(--theme-transition);
+    }
+
+    .faq-item.is-open {
+      border-color: var(--border-hover);
+    }
+
+    .faq-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px 26px;
+      text-align: left;
+      font-family: var(--font-serif);
+      font-size: clamp(18px, 2.2vw, 22px);
+      font-weight: 500;
+    }
+
+    .faq-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-subtle);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.4s var(--ease-spring), background-color var(--theme-transition), border-color var(--theme-transition);
+    }
+
+    .faq-item.is-open .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-collapse {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.42s var(--ease-spring);
+    }
+
+    .faq-item.is-open .faq-collapse {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-collapse__inner {
+      overflow: hidden;
+    }
+
+    .faq-answer {
+      padding: 0 26px 24px;
+      color: var(--text-secondary);
+      font-size: 15.5px;
+      line-height: 1.65;
+    }
+
+    .faq-inline-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    /* ==========================================================================
+       11. БЛОК 6: АДРЕС И КОНТАКТЫ + ЖИВАЯ КАРТА
+       ========================================================================== */
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .contact-card {
+      padding: clamp(26px, 3.6vw, 40px);
+      border-radius: var(--radius-lg);
+      background: var(--bg-glass);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 26px;
+      transition: background-color var(--theme-transition), border-color var(--theme-transition);
+    }
+
+    .contact-group__label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent-main);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .contact-phone-big {
+      font-family: var(--font-mono);
+      font-size: clamp(22px, 2.8vw, 30px);
+      font-weight: 500;
+      display: inline-block;
+      margin-bottom: 14px;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .contact-address {
+      font-family: var(--font-serif);
+      font-size: clamp(20px, 2.4vw, 24px);
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .contact-schedule {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .contact-divider {
+      height: 1px;
+      background: var(--border-subtle);
+    }
+
+    .map-card {
+      position: relative;
+      min-height: 440px;
+      border-radius: 26px;
+      overflow: hidden;
+      background: var(--bg-glass);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-soft);
+      transition: border-color var(--theme-transition);
+    }
+
+    .map-card iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 440px;
+      border: 0;
+      display: block;
+      filter: var(--map-filter);
+      transition: filter 0.45s ease;
+    }
+
+    .map-card:hover iframe {
+      filter: none;
+    }
+
+    .map-badge {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      right: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-glass-strong);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--border-subtle);
+      font-size: 13.5px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .map-badge__link {
+      font-weight: 500;
+      color: var(--accent-main);
+      white-space: nowrap;
+    }
+
+    .map-badge__link:hover {
+      text-decoration: underline;
+    }
+
+    /* ==========================================================================
+       12. БЛОК 7: ЭЛЕГАНТНЫЙ ПОДВАЛ (FOOTER)
+       ========================================================================== */
+    .footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 44px 0 56px;
+      margin-top: 24px;
+      transition: border-color var(--theme-transition);
+    }
+
+    .footer__grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .footer__info {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .footer__meta {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .footer__nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .footer__nav a:hover {
+      color: var(--text-primary);
+    }
+
+    .footer__right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer__phone {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       13. УНИВЕРСАЛЬНОЕ МОДАЛЬНОЕ ОКНО (MODAL / IOS BOTTOM SHEET)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1100;
+      background: rgba(11, 11, 12, 0.46);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s var(--ease-spring), visibility 0.35s;
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 500px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-glass-strong);
+      backdrop-filter: blur(28px) saturate(160%);
+      -webkit-backdrop-filter: blur(28px) saturate(160%);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      padding: 32px;
+      position: relative;
+      transform: translateY(24px) scale(0.96);
+      opacity: 0;
+      transition: transform 0.45s var(--ease-spring), opacity 0.35s var(--ease-spring);
+    }
+
+    .modal-backdrop.is-open .modal {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    .modal__handle {
+      display: none;
+      width: 44px;
+      height: 4px;
+      border-radius: 4px;
+      background: var(--border-hover);
+      margin: 0 auto 18px;
+      opacity: 0.5;
+    }
+
+    .modal__close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-subtle);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      line-height: 1;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .modal__close:hover {
+      transform: rotate(90deg);
+      border-color: var(--border-hover);
+    }
+
+    .modal__eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent-main);
+      margin-bottom: 12px;
+    }
+
+    .modal__title {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 600;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      padding-right: 30px;
+    }
+
+    .modal__meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .modal__meta:empty {
+      display: none;
+    }
+
+    .modal__text {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .modal__actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* ==========================================================================
+       14. TOAST STACK, MOBILE QUICK DOCK И КНОПКА «НАВЕРХ»
+       ========================================================================== */
+    .toast-stack {
+      position: fixed;
+      top: 92px;
+      right: 20px;
+      z-index: 1300;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: min(390px, calc(100vw - 32px));
+      pointer-events: none;
+    }
+
+    .toast {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg-glass-strong);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      font-size: 14px;
+      line-height: 1.4;
+      color: var(--text-primary);
+      opacity: 0;
+      transform: translateY(-10px) scale(0.96);
+      transition: opacity 0.35s var(--ease-spring), transform 0.35s var(--ease-spring);
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .toast__check {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent-main);
+      color: var(--accent-contrast-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    html[data-theme="rose"] .toast__check {
+      color: #FFFFFF;
+    }
+
+    .back-to-top {
+      position: fixed;
+      right: 26px;
+      bottom: 26px;
+      z-index: 850;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--bg-glass-strong);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(14px);
+      transition: opacity 0.35s var(--ease-spring), transform 0.35s var(--ease-spring), visibility 0.35s;
+    }
+
+    .back-to-top.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .back-to-top svg.progress-ring {
+      position: absolute;
+      inset: -1px;
+      width: calc(100% + 2px);
+      height: calc(100% + 2px);
+      transform: rotate(-90deg);
+    }
+
+    .back-to-top circle {
+      fill: none;
+      stroke: var(--accent-main);
+      stroke-width: 2;
+      stroke-dasharray: 144.5;
+      stroke-dashoffset: 144.5;
+      transition: stroke-dashoffset 0.1s linear;
+    }
+
+    .mobile-dock {
+      display: none;
+      position: fixed;
+      left: 50%;
+      bottom: 16px;
+      transform: translate(-50%, 120%);
+      z-index: 860;
+      padding: 6px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-glass-strong);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      gap: 6px;
+      transition: transform 0.45s var(--ease-spring);
+    }
+
+    .mobile-dock.is-visible {
+      transform: translate(-50%, 0);
+    }
+
+    .mobile-dock__btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 15px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .mobile-dock__btn--primary {
+      background: var(--accent-contrast);
+      color: var(--accent-contrast-text);
+    }
+
+    /* ==========================================================================
+       15. АДАПТИВНОСТЬ (360px — 1920px) И PREFERS-REDUCED-MOTION
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .nav,
+      .header__cta {
+        display: none;
+      }
+
+      .burger {
+        display: inline-flex;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .booking-split {
+        grid-template-columns: 1fr;
+      }
+
+      .booking-tabs {
+        flex-direction: row;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .booking-tabs::-webkit-scrollbar {
+        display: none;
+      }
+
+      .booking-tab {
+        flex: 1 0 auto;
+        padding: 13px 16px;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+
+      .contacts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .brand__city {
+        display: none;
+      }
+
+      .header__inner {
+        padding: 8px 12px 8px 16px;
+      }
+
+      .theme-pill__opt {
+        padding: 5px 9px;
+        font-size: 11.5px;
+      }
+
+      .hero__facts {
+        grid-template-columns: 1fr;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service-card {
+        min-height: 250px;
+        padding: 24px 22px;
+      }
+
+      .booking-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .booking-panel__art {
+        display: none;
+      }
+
+      .map-card,
+      .map-card iframe {
+        min-height: 340px;
+      }
+
+      .back-to-top {
+        display: none;
+      }
+
+      .mobile-dock {
+        display: inline-flex;
+      }
+
+      .footer {
+        padding-bottom: 104px;
+      }
+
+      /* iOS Bottom Sheet на смартфонах */
+      .modal-backdrop {
+        align-items: flex-end;
+        padding: 0;
+      }
+
+      .modal {
+        max-width: 100%;
+        border-radius: 26px 26px 0 0;
+        padding: 16px 22px 30px;
+        transform: translateY(100%);
+      }
+
+      .modal-backdrop.is-open .modal {
+        transform: translateY(0);
+      }
+
+      .modal__handle {
+        display: block;
+      }
+
+      .toast-stack {
+        top: 78px;
+        right: 16px;
+        left: 16px;
+        max-width: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Шёлковая световая вуаль при открытии страницы -->
+  <div class="page-veil" id="pageVeil" aria-hidden="true"></div>
+
+  <!-- Полоса прогресса скролла (2px) -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Фоновые дрейфующие шёлковые облака -->
+  <div class="ambient-clouds" aria-hidden="true">
+    <div class="ambient-cloud ambient-cloud--1"></div>
+    <div class="ambient-cloud ambient-cloud--2"></div>
+  </div>
+
+  <!-- ========================================================================
+       БЛОК 1. ПЛАВАЮЩАЯ СТЕКЛЯННАЯ ШАПКА
+       ======================================================================== -->
+  <header class="header" id="siteHeader">
+    <div class="container">
+      <div class="header__inner">
+        <a href="#top" class="brand" aria-label="Студия маникюра Vn_nails — наверх">
+          <span class="brand__name">Vn<span class="brand-underscore">_</span><em>nails</em></span>
+          <span class="brand__city">Клин</span>
+        </a>
+
+        <nav class="nav" id="desktopNav" aria-label="Основная навигация">
+          <a href="#services" class="nav__link">Услуги</a>
+          <a href="#booking" class="nav__link">Способы записи</a>
+          <a href="#faq" class="nav__link">Вопросы</a>
+          <a href="#contacts" class="nav__link">Контакты</a>
+          <span class="nav__indicator" id="navIndicator" aria-hidden="true"></span>
+        </nav>
+
+        <div class="header__actions">
+          <div class="theme-pill" role="group" aria-label="Переключатель цветовой палитры">
+            <button type="button" class="theme-pill__opt is-active" data-set-theme="rose" aria-pressed="true">
+              <span class="theme-dot theme-dot--rose" aria-hidden="true"></span>
+              <span>Розовая</span>
+            </button>
+            <button type="button" class="theme-pill__opt" data-set-theme="mono" aria-pressed="false">
+              <span class="theme-dot theme-dot--mono" aria-hidden="true"></span>
+              <span>Ч/Б</span>
+            </button>
+          </div>
+
+          <button type="button" class="btn btn--primary btn--sheen btn--sm header__cta" data-open-contact>
+            Записаться
+          </button>
+
+          <button type="button" class="burger" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileDrawer">
+            <span class="burger__line"></span>
+            <span class="burger__line"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Полноэкранная стеклянная мобильная шторка -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <nav class="mobile-drawer__nav" aria-label="Мобильная навигация">
+      <a href="#services" class="mobile-drawer__link"><span>Услуги</span><span>→</span></a>
+      <a href="#booking" class="mobile-drawer__link"><span>Способы записи</span><span>→</span></a>
+      <a href="#faq" class="mobile-drawer__link"><span>Вопросы</span><span>→</span></a>
+      <a href="#contacts" class="mobile-drawer__link"><span>Контакты</span><span>→</span></a>
+    </nav>
+
+    <div class="mobile-drawer__footer">
+      <a href="tel:+79692841450" class="mobile-drawer__phone">+7 (969) 284-14-50</a>
+      <p class="mobile-drawer__address">г. Клин, ул. Чайковского, 25/1 • По предварительной записи</p>
+      <div class="contact-row">
+        <a href="https://t.me/lsnavn" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sheen btn--sm">Telegram</a>
+        <a href="https://web.max.ru/" target="_blank" rel="noopener noreferrer" class="btn btn--glass btn--sm" data-max-link>Max</a>
+        <a href="https://yandex.ru/maps/?text=Клин,+улица+Чайковского,+25/1" target="_blank" rel="noopener noreferrer" class="btn btn--glass btn--sm">Маршрут ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- ======================================================================
+         БЛОК 2. РЕДАКЦИОННЫЙ ПЕРВЫЙ ЭКРАН (HERO)
+         ====================================================================== -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero__content">
+          <div class="status-pill reveal" style="--delay: 40ms;">
+            <span class="status-pill__dot" aria-hidden="true"></span>
+            <span>г. Клин, ул. Чайковского, 25/1 • По предварительной записи</span>
+          </div>
+
+          <h1 class="hero__title reveal" style="--delay: 110ms;">
+            <span class="hero__title-top">Студия маникюра</span>
+            <span class="hero__title-brand">Vn<span class="brand-underscore">_</span>nails</span>
+          </h1>
+
+          <!-- Отдельная декоративная SVG-дуга с чистым отступом margin-top: 18px -->
+          <div class="hero__flourish-wrap reveal" style="--delay: 150ms;" aria-hidden="true">
+            <svg class="hero__flourish" viewBox="0 0 270 14" fill="none">
+              <defs>
+                <linearGradient id="heroFlourishGrad" x1="0" y1="0" x2="270" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="currentColor" stop-opacity="0"/>
+                  <stop offset="22%" stop-color="currentColor" stop-opacity="0.88"/>
+                  <stop offset="78%" stop-color="currentColor" stop-opacity="0.88"/>
+                  <stop offset="100%" stop-color="currentColor" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path d="M8 10.5C76 2.8 194 2.8 262 10.5" stroke="url(#heroFlourishGrad)" stroke-width="1.35" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <p class="hero__subtitle reveal" style="--delay: 190ms;">
+            Маникюр без покрытия, с однотонным покрытием и наращивание в Клину. Приём ведётся по предварительной записи — в Telegram, Max или по телефону.
+          </p>
+
+          <div class="hero__actions reveal" style="--delay: 250ms;">
+            <button type="button" class="btn btn--primary btn--sheen" data-open-contact>
+              Записаться
+            </button>
+            <a href="https://yandex.ru/maps/?text=%D0%9A%D0%BB%D0%B8%D0%BD%2C+%D1%83%D0%BB%D0%B8%D1%86%D0%B0+%D0%A7%D0%B0%D0%B9%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%2C+25%2F1" target="_blank" rel="noopener noreferrer" class="btn btn--glass">
+              Как добраться
+            </a>
+          </div>
+
+          <div class="hero__facts reveal" style="--delay: 320ms;">
+            <div class="fact-card">
+              <div class="fact-card__title">По записи</div>
+              <p class="fact-card__desc">Индивидуальный приём по предварительной записи</p>
+            </div>
+            <div class="fact-card">
+              <div class="fact-card__title">3 направления</div>
+              <p class="fact-card__desc">Без покрытия, с покрытием и наращивание + дизайн</p>
+            </div>
+            <div class="fact-card">
+              <div class="fact-card__title">Удобная связь</div>
+              <p class="fact-card__desc">Telegram, мессенджер Max и телефон</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         БЛОК 3. ИНТЕРАКТИВНАЯ ВИТРИНА УСЛУГ
+         ====================================================================== -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__eyebrow">01 — Направления</span>
+          <h2 class="section__title">Услуги студии</h2>
+          <p class="section__lead">Выберите услугу, чтобы открыть способы записи.</p>
+        </div>
+
+        <div class="services-grid">
+          <!-- Услуга 01 -->
+          <button type="button" class="service-card reveal" style="--delay: 60ms;" data-service-id="0">
+            <div class="service-card__top">
+              <span class="service-card__index">01</span>
+              <svg class="service-card__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 40V22C16 14 20 8 24 8C28 8 32 14 32 22V40"/>
+                <path d="M19 22C19 16.5 21.2 12.5 24 12.5C26.8 12.5 29 16.5 29 22"/>
+                <path d="M12 40H36"/>
+              </svg>
+            </div>
+            <div class="service-card__body">
+              <h3 class="service-card__title">Маникюр без покрытия</h3>
+              <div class="service-card__pricing">
+                <span class="service-card__price">1 000 ₽</span>
+                <span class="service-card__time" title="Ориентировочное время">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 14"></polyline></svg>
+                  <span>~1 ч</span>
+                </span>
+              </div>
+            </div>
+            <div class="service-card__footer">
+              <span class="service-card__meta">По предварительной записи</span>
+              <span class="service-card__footer-cta"><span>Записаться</span><span class="service-card__arrow" aria-hidden="true">→</span></span>
+            </div>
+          </button>
+
+          <!-- Услуга 02 -->
+          <button type="button" class="service-card reveal" style="--delay: 140ms;" data-service-id="1">
+            <div class="service-card__top">
+              <span class="service-card__index">02</span>
+              <svg class="service-card__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 40V22C16 13.5 20 8 24 8C28 8 32 13.5 32 22V40"/>
+                <path d="M21 15C22.5 14 24.5 14.5 26 16.5"/>
+                <circle cx="35" cy="12" r="2.2"/>
+                <path d="M12 40H36"/>
+              </svg>
+            </div>
+            <div class="service-card__body">
+              <h3 class="service-card__title">Маникюр с однотонным покрытием</h3>
+              <div class="service-card__pricing">
+                <span class="service-card__price">2 100 ₽</span>
+                <span class="service-card__time" title="Ориентировочное время">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 14"></polyline></svg>
+                  <span>~1,5–2 ч</span>
+                </span>
+              </div>
+            </div>
+            <div class="service-card__footer">
+              <span class="service-card__meta">По предварительной записи</span>
+              <span class="service-card__footer-cta"><span>Записаться</span><span class="service-card__arrow" aria-hidden="true">→</span></span>
+            </div>
+          </button>
+
+          <!-- Услуга 03 -->
+          <button type="button" class="service-card reveal" style="--delay: 220ms;" data-service-id="2">
+            <div class="service-card__top">
+              <span class="service-card__index">03</span>
+              <svg class="service-card__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17 40V19C17 10.5 20.5 5 24 5C27.5 5 31 10.5 31 19V40"/>
+                <path d="M17 24H31"/>
+                <path d="M24 9V15"/>
+                <path d="M12 40H36"/>
+              </svg>
+            </div>
+            <div class="service-card__body">
+              <h3 class="service-card__title">Наращивание с однотонным покрытием</h3>
+              <div class="service-card__pricing">
+                <span class="service-card__price">2 700 ₽</span>
+                <span class="service-card__time" title="Ориентировочное время">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 14"></polyline></svg>
+                  <span>~2–3 ч</span>
+                </span>
+              </div>
+            </div>
+            <div class="service-card__footer">
+              <span class="service-card__meta">По предварительной записи</span>
+              <span class="service-card__footer-cta"><span>Записаться</span><span class="service-card__arrow" aria-hidden="true">→</span></span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Стеклянная плашка-дополнение про дизайн -->
+        <div class="design-banner reveal" style="--delay: 260ms;">
+          <div class="design-banner__main">
+            <svg class="design-banner__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z"></path>
+            </svg>
+            <span>Дизайн — <span class="design-banner__price">50 ₽ / 1 ноготь</span></span>
+          </div>
+          <span class="design-banner__note">Время процедур указано ориентировочно • Приём по предварительной записи</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         БЛОК 4. ИНТЕРАКТИВНЫЙ ГИД «СПОСОБЫ ЗАПИСИ» (SPLIT-ПЕРЕКЛЮЧАТЕЛЬ)
+         ====================================================================== -->
+    <section class="section" id="booking">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__eyebrow">02 — Связь</span>
+          <h2 class="section__title">Выберите удобный канал связи</h2>
+          <p class="section__lead">Единый рабочий номер студии для звонков и сообщений в мессенджерах.</p>
+        </div>
+
+        <div class="booking-split reveal" style="--delay: 100ms;">
+          <div class="booking-tabs" role="tablist" aria-label="Способы записи" id="bookingTabs">
+            <div class="booking-tabs__indicator" id="bookingIndicator" aria-hidden="true"></div>
+            <button type="button" class="booking-tab is-active" role="tab" aria-selected="true" data-channel="phone">
+              <span><span class="booking-tab__num">01 /</span>Телефон</span>
+            </button>
+            <button type="button" class="booking-tab" role="tab" aria-selected="false" data-channel="telegram">
+              <span><span class="booking-tab__num">02 /</span>Telegram</span>
+            </button>
+            <button type="button" class="booking-tab" role="tab" aria-selected="false" data-channel="max">
+              <span><span class="booking-tab__num">03 /</span>Мессенджер Max</span>
+            </button>
+          </div>
+
+          <div class="booking-panel" role="tabpanel" id="bookingPanel">
+            <div class="booking-panel__content" id="bookingContent">
+              <span class="booking-panel__badge" id="channelBadge">01 / Телефон</span>
+              <div id="channelContactWrap">
+                <a href="tel:+79692841450" class="booking-panel__phone">+7 (969) 284-14-50</a>
+              </div>
+              <p class="booking-panel__desc" id="channelDesc">
+                Позвоните напрямую, чтобы согласовать удобный день и время визита.
+              </p>
+              <div class="booking-panel__actions" id="channelActions">
+                <a href="tel:+79692841450" class="btn btn--primary btn--sheen">Позвонить сейчас</a>
+                <button type="button" class="btn btn--glass" data-copy="+7 (969) 284-14-50" data-toast="Номер +7 (969) 284-14-50 скопирован">Скопировать номер</button>
+              </div>
+            </div>
+
+            <div class="booking-panel__art" id="channelArt" aria-hidden="true">
+              <svg width="132" height="132" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="60" cy="60" r="48" stroke-dasharray="4 6" opacity="0.45"/>
+                <path d="M44 36H52L56 48L49 53C52.5 60.5 59.5 67.5 67 71L72 64L84 68V76C84 80 80.5 83 76.5 82.5C54 79.5 40.5 66 37.5 43.5C37 39.5 40 36 44 36Z"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         БЛОК 5. ЧАСТЫЕ ВОПРОСЫ (ПЛАВНЫЕ АККОРДЕОНЫ)
+         ====================================================================== -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__eyebrow">03 — Информация</span>
+          <h2 class="section__title">Частые вопросы</h2>
+          <p class="section__lead">Полезно знать перед визитом в студию Vn_nails.</p>
+        </div>
+
+        <div class="faq-list">
+          <article class="faq-item is-open reveal" style="--delay: 40ms;">
+            <button type="button" class="faq-trigger" aria-expanded="true">
+              <span>Как работает студия Vn_nails?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-collapse">
+              <div class="faq-collapse__inner">
+                <div class="faq-answer">
+                  Приём ведётся по предварительной записи. Свяжитесь заранее по телефону, в Telegram или Max, чтобы подобрать удобное время.
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-item reveal" style="--delay: 100ms;">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Какие услуги и цены в студии?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-collapse">
+              <div class="faq-collapse__inner">
+                <div class="faq-answer">
+                  Маникюр без покрытия — 1 000 ₽ (~1 ч), маникюр с однотонным покрытием — 2 100 ₽ (~1,5–2 ч), наращивание с однотонным покрытием — 2 700 ₽ (~2–3 ч). Дополнительно можно сделать дизайн — 50 ₽ за 1 ноготь.
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-item reveal" style="--delay: 160ms;">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Где находится студия в Клину?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-collapse">
+              <div class="faq-collapse__inner">
+                <div class="faq-answer">
+                  Адрес студии: г. Клин, ул. Чайковского, 25/1.
+                  <div class="faq-inline-actions">
+                    <button type="button" class="btn btn--soft btn--sm" data-copy="г. Клин, ул. Чайковского, 25/1" data-toast="Адрес скопирован">Скопировать адрес</button>
+                    <a href="https://yandex.ru/maps/?text=%D0%9A%D0%BB%D0%B8%D0%BD%2C+%D1%83%D0%BB%D0%B8%D1%86%D0%B0+%D0%A7%D0%B0%D0%B9%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%2C+25%2F1" target="_blank" rel="noopener noreferrer" class="btn btn--glass btn--sm">Открыть на карте ↗</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-item reveal" style="--delay: 220ms;">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Как записаться на процедуру?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-collapse">
+              <div class="faq-collapse__inner">
+                <div class="faq-answer">
+                  Перейдите напрямую в Telegram, напишите в Max или позвоните по номеру <a href="tel:+79692841450" class="mono" style="text-decoration: underline;">+7 (969) 284-14-50</a>.
+                  <div class="faq-inline-actions">
+                    <a href="https://t.me/lsnavn" target="_blank" rel="noopener noreferrer" class="btn btn--soft btn--sm">Написать в Telegram</a>
+                    <a href="tel:+79692841450" class="btn btn--glass btn--sm">Позвонить</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         БЛОК 6. КОНТАКТЫ И ИНТЕРАКТИВНАЯ КАРТА
+         ====================================================================== -->
+    <section class="section" id="contacts">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__eyebrow">04 — Локация</span>
+          <h2 class="section__title">Адрес и контакты</h2>
+          <p class="section__lead">Свяжитесь удобным способом или постройте маршрут до студии.</p>
+        </div>
+
+        <div class="contacts-grid">
+          <div class="contact-card reveal" style="--delay: 60ms;">
+            <div>
+              <span class="contact-group__label">Телефон и запись</span>
+              <a href="tel:+79692841450" class="contact-phone-big">+7 (969) 284-14-50</a>
+              <div class="contact-row">
+                <a href="tel:+79692841450" class="btn btn--primary btn--sheen btn--sm">Позвонить</a>
+                <button type="button" class="btn btn--glass btn--sm" data-copy="+7 (969) 284-14-50" data-toast="Номер +7 (969) 284-14-50 скопирован">Скопировать</button>
+              </div>
+            </div>
+
+            <div class="contact-divider"></div>
+
+            <div>
+              <span class="contact-group__label">Мессенджеры</span>
+              <div class="contact-row">
+                <a href="https://t.me/lsnavn" target="_blank" rel="noopener noreferrer" class="btn btn--soft btn--sm">Telegram ↗</a>
+                <a href="https://web.max.ru/" target="_blank" rel="noopener noreferrer" class="btn btn--soft btn--sm" data-max-link>Max ↗</a>
+              </div>
+            </div>
+
+            <div class="contact-divider"></div>
+
+            <div>
+              <span class="contact-group__label">Адрес студии</span>
+              <p class="contact-address">г. Клин, ул. Чайковского, 25/1</p>
+              <p class="contact-schedule">График работы: по предварительной записи</p>
+              <div class="contact-row">
+                <button type="button" class="btn btn--glass btn--sm" data-copy="г. Клин, ул. Чайковского, 25/1" data-toast="Адрес скопирован">Скопировать адрес</button>
+                <a href="https://yandex.ru/maps/?text=Клин,+улица+Чайковского,+25/1" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sheen btn--sm">Построить маршрут на Яндекс Картах ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="map-card reveal" style="--delay: 140ms;">
+            <iframe
+              title="Карта расположения студии маникюра Vn_nails в городе Клин"
+              src="https://yandex.ru/map-widget/v1/?text=%D0%9A%D0%BB%D0%B8%D0%BD%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%A7%D0%B0%D0%B9%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%2C%2025%2F1&z=16"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen>
+            </iframe>
+            <div class="map-badge">
+              <span class="mono">ул. Чайковского, 25/1</span>
+              <a href="https://yandex.ru/maps/?text=Клин,+улица+Чайковского,+25/1" target="_blank" rel="noopener noreferrer" class="map-badge__link">Открыть крупно ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       БЛОК 7. ЭЛЕГАНТНЫЙ ПОДВАЛ (FOOTER)
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__info">
+          <a href="#top" class="brand">
+            <span class="brand__name">Vn<span class="brand-underscore">_</span><em>nails</em></span>
+          </a>
+          <p class="footer__meta">Студия маникюра • г. Клин, ул. Чайковского, 25/1 • По предварительной записи</p>
+        </div>
+
+        <nav class="footer__nav" aria-label="Навигация в подвале">
+          <a href="#services">Услуги</a>
+          <a href="#booking">Способы записи</a>
+          <a href="#faq">Вопросы</a>
+          <a href="#contacts">Контакты</a>
+        </nav>
+
+        <div class="footer__right">
+          <a href="tel:+79692841450" class="footer__phone">+7 (969) 284-14-50</a>
+          <div class="theme-pill" role="group" aria-label="Переключатель палитры в подвале">
+            <button type="button" class="theme-pill__opt is-active" data-set-theme="rose" aria-pressed="true">
+              <span class="theme-dot theme-dot--rose" aria-hidden="true"></span>
+              <span>Розово-белая</span>
+            </button>
+            <button type="button" class="theme-pill__opt" data-set-theme="mono" aria-pressed="false">
+              <span class="theme-dot theme-dot--mono" aria-hidden="true"></span>
+              <span>Чёрно-белая</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       УНИВЕРСАЛЬНОЕ ВСПЛЫВАЮЩЕЕ ОКНО (MODAL / IOS BOTTOM SHEET)
+       ======================================================================== -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal" id="modalWindow">
+      <div class="modal__handle" aria-hidden="true"></div>
+      <button type="button" class="modal__close" id="modalCloseBtn" aria-label="Закрыть окно">×</button>
+      <div class="modal__eyebrow" id="modalEyebrow">Vn_nails • г. Клин</div>
+      <h3 class="modal__title" id="modalTitle">Связаться с Vn_nails</h3>
+      <div class="modal__meta" id="modalMeta"></div>
+      <p class="modal__text" id="modalText">
+        Приём ведётся по предварительной записи по адресу г. Клин, ул. Чайковского, 25/1. Выберите удобный способ связи.
+      </p>
+      <div class="modal__actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <!-- Стек уведомлений (Toast Stack) -->
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Кнопка «Наверх» с кольцевым SVG-индикатором (десктоп) -->
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Вернуться наверх">
+    <svg class="progress-ring" viewBox="0 0 50 50" aria-hidden="true">
+      <circle cx="25" cy="25" r="23" id="backToTopRing"></circle>
+    </svg>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5"></path>
+      <path d="M5 12l7-7 7 7"></path>
+    </svg>
+  </button>
+
+  <!-- Плавающая мобильная панель (Mobile Quick Dock) -->
+  <div class="mobile-dock" id="mobileDock" aria-label="Быстрые действия">
+    <a href="tel:+79692841450" class="mobile-dock__btn mobile-dock__btn--primary">Позвонить</a>
+    <button type="button" class="mobile-dock__btn" data-open-contact>Написать</button>
+    <a href="https://yandex.ru/maps/?text=Клин,+улица+Чайковского,+25/1" target="_blank" rel="noopener noreferrer" class="mobile-dock__btn">Маршрут</a>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Ссылка на мессенджер Max: при желании сюда можно подставить персональную ссылку вида 'https://max.ru/u/...'
+      const MAX_URL = 'https://max.ru/';
+      const TG_URL = 'https://t.me/lsnavn';
+      const PHONE_DISPLAY = '+7 (969) 284-14-50';
+      const MAX_TOAST = 'Открываем Max • номер +7 (969) 284-14-50 скопирован';
+
+      // Синхронизируем все ссылки мессенджера Max с константой MAX_URL
+      document.querySelectorAll('[data-max-link]').forEach((link) => {
+        link.setAttribute('href', MAX_URL);
+      });
+
+      /* ======================================================================
+         1. ШЁЛКОВОЕ ПОЯВЛЕНИЕ СТРАНИЦЫ (0.55s)
+         ====================================================================== */
+      const veil = document.getElementById('pageVeil');
+      const hideVeil = () => {
+        if (!veil) return;
+        requestAnimationFrame(() => {
+          setTimeout(() => veil.classList.add('is-hidden'), 80);
+        });
+      };
+
+      if (document.readyState === 'loading') {
+        window.addEventListener('DOMContentLoaded', hideVeil);
+      } else {
+        hideVeil();
+      }
+
+      /* ======================================================================
+         2. ЖИВОЙ ПЕРЕКЛЮЧАТЕЛЬ ТЕМ (SILK ROSE ↔ MONOCHROME NOIR)
+         ====================================================================== */
+      const htmlEl = document.documentElement;
+      const themeButtons = document.querySelectorAll('[data-set-theme]');
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+
+      function applyTheme(theme) {
+        const nextTheme = theme === 'mono' ? 'mono' : 'rose';
+        htmlEl.setAttribute('data-theme', nextTheme);
+
+        if (metaThemeColor) {
+          metaThemeColor.setAttribute('content', nextTheme === 'mono' ? '#0B0B0C' : '#FDF7F8');
+        }
+
+        themeButtons.forEach((btn) => {
+          const active = btn.getAttribute('data-set-theme') === nextTheme;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', String(active));
+        });
+
+        try {
+          localStorage.setItem('vn_nails_theme', nextTheme);
+        } catch (e) {
+          // Безопасный fallback при ограничениях локального окружения
+        }
+      }
+
+      try {
+        const savedTheme = localStorage.getItem('vn_nails_theme');
+        if (savedTheme === 'mono' || savedTheme === 'rose') {
+          applyTheme(savedTheme);
+        }
+      } catch (e) {
+        // Оставляем тему по умолчанию (rose)
+      }
+
+      themeButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyTheme(btn.getAttribute('data-set-theme'));
+        });
+      });
+
+      /* ======================================================================
+         3. СИСТЕМА УВЕДОМЛЕНИЙ (TOAST STACK) И КОПИРОВАНИЕ БЕЗ ТЕГОВ ФОРМ
+         ====================================================================== */
+      const toastStack = document.getElementById('toastStack');
+
+      function showToast(message) {
+        if (!toastStack) return;
+        const toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.innerHTML =
+          '<span class="toast__check" aria-hidden="true">' +
+            '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' +
+          '</span>' +
+          '<span></span>';
+        toast.querySelector('span:last-child').textContent = message;
+        toastStack.appendChild(toast);
+
+        requestAnimationFrame(() => toast.classList.add('is-visible'));
+
+        setTimeout(() => {
+          toast.classList.remove('is-visible');
+          setTimeout(() => toast.remove(), 380);
+        }, 2800);
+      }
+
+      // Надёжное копирование в буфер через Clipboard API + Selection API fallback (без input/textarea)
+      function copyText(text, toastMessage) {
+        const fallbackCopy = () => {
+          try {
+            const span = document.createElement('span');
+            span.textContent = text;
+            span.style.position = 'fixed';
+            span.style.left = '0';
+            span.style.top = '0';
+            span.style.opacity = '0';
+            span.style.pointerEvents = 'none';
+            span.style.userSelect = 'text';
+            span.style.webkitUserSelect = 'text';
+            document.body.appendChild(span);
+
+            const range = document.createRange();
+            range.selectNodeContents(span);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+
+            document.execCommand('copy');
+            selection.removeAllRanges();
+            span.remove();
+            showToast(toastMessage);
+          } catch (err) {
+            showToast(toastMessage);
+          }
+        };
+
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(text).then(
+            () => showToast(toastMessage),
+            () => fallbackCopy()
+          );
+        } else {
+          fallbackCopy();
+        }
+      }
+
+      document.addEventListener('click', (e) => {
+        const maxLink = e.target.closest('[data-max-link]');
+        if (maxLink) {
+          copyText(PHONE_DISPLAY, MAX_TOAST);
+          return;
+        }
+
+        const copyTrigger = e.target.closest('[data-copy]');
+        if (!copyTrigger) return;
+        const text = copyTrigger.getAttribute('data-copy');
+        const msg = copyTrigger.getAttribute('data-toast') || 'Скопировано в буфер обмена';
+        copyText(text, msg);
+      });
+
+      /* ======================================================================
+         4. ПРОГРЕСС СКРОЛЛА, УМНАЯ ШАПКА, SCROLL SPY, BACK-TO-TOP И MOBILE DOCK
+         ====================================================================== */
+      const header = document.getElementById('siteHeader');
+      const progressBar = document.getElementById('scrollProgressBar');
+      const backToTop = document.getElementById('backToTop');
+      const backToTopRing = document.getElementById('backToTopRing');
+      const mobileDock = document.getElementById('mobileDock');
+      const navLinks = Array.from(document.querySelectorAll('#desktopNav .nav__link'));
+      const navIndicator = document.getElementById('navIndicator');
+      const sections = navLinks
+        .map((link) => document.querySelector(link.getAttribute('href')))
+        .filter(Boolean);
+
+      const ringCircumference = 2 * Math.PI * 23;
+
+      function updateNavIndicator(activeLink) {
+        if (!navIndicator) return;
+        if (!activeLink) {
+          navIndicator.style.opacity = '0';
+          return;
+        }
+        const parentRect = activeLink.parentElement.getBoundingClientRect();
+        const rect = activeLink.getBoundingClientRect();
+        navIndicator.style.width = Math.max(rect.width - 20, 0) + 'px';
+        navIndicator.style.transform = 'translateX(' + (rect.left - parentRect.left + 10) + 'px)';
+        navIndicator.style.opacity = '1';
+      }
+
+      function onScroll() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? Math.min(Math.max(scrollTop / docHeight, 0), 1) : 0;
+
+        if (progressBar) {
+          progressBar.style.transform = 'scaleX(' + progress + ')';
+        }
+
+        if (header) {
+          header.classList.toggle('is-scrolled', scrollTop > 24);
+        }
+
+        const pastHero = scrollTop > window.innerHeight * 0.65;
+        if (backToTop) {
+          backToTop.classList.toggle('is-visible', pastHero);
+        }
+        if (backToTopRing) {
+          backToTopRing.style.strokeDashoffset = String(ringCircumference * (1 - progress));
+        }
+        if (mobileDock) {
+          mobileDock.classList.toggle('is-visible', pastHero);
+        }
+
+        let currentSection = null;
+        const offset = window.innerHeight * 0.35;
+        sections.forEach((sec) => {
+          if (sec.getBoundingClientRect().top <= offset) {
+            currentSection = sec.id;
+          }
+        });
+
+        let activeLink = null;
+        navLinks.forEach((link) => {
+          const isMatch = currentSection && link.getAttribute('href') === '#' + currentSection;
+          link.classList.toggle('is-active', Boolean(isMatch));
+          if (isMatch) activeLink = link;
+        });
+        updateNavIndicator(activeLink);
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      onScroll();
+
+      if (backToTop) {
+        backToTop.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      /* ======================================================================
+         5. МОБИЛЬНОЕ МЕНЮ (БУРГЕР)
+         ====================================================================== */
+      const burgerBtn = document.getElementById('burgerBtn');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+
+      function setDrawerOpen(open) {
+        if (!burgerBtn || !mobileDrawer) return;
+        burgerBtn.setAttribute('aria-expanded', String(open));
+        burgerBtn.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+        mobileDrawer.classList.toggle('is-open', open);
+        mobileDrawer.setAttribute('aria-hidden', String(!open));
+        document.body.classList.toggle('modal-open', open);
+      }
+
+      if (burgerBtn) {
+        burgerBtn.addEventListener('click', () => {
+          const isOpen = burgerBtn.getAttribute('aria-expanded') === 'true';
+          setDrawerOpen(!isOpen);
+        });
+      }
+
+      if (mobileDrawer) {
+        mobileDrawer.querySelectorAll('a, [data-open-contact]').forEach((el) => {
+          el.addEventListener('click', () => setDrawerOpen(false));
+        });
+      }
+
+      /* ======================================================================
+         6. КАСКАДНОЕ ПОЯВЛЕНИЕ БЛОКОВ (INTERSECTION OBSERVER)
+         ====================================================================== */
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      /* ======================================================================
+         7. SPOTLIGHT HOVER И 3D-НАКЛОН КАРТОЧЕК УСЛУГ (ДЕСКТОП)
+         ====================================================================== */
+      const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (canHover && !reducedMotion) {
+        document.querySelectorAll('.service-card').forEach((card) => {
+          card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            card.style.setProperty('--mx', x + 'px');
+            card.style.setProperty('--my', y + 'px');
+
+            const rotateY = ((x / rect.width) - 0.5) * 7; // max 3.5deg
+            const rotateX = (0.5 - (y / rect.height)) * 7;
+            card.style.transform =
+              'perspective(1000px) rotateX(' + rotateX.toFixed(2) + 'deg) rotateY(' + rotateY.toFixed(2) + 'deg) translateY(-3px)';
+          });
+
+          card.addEventListener('mouseleave', () => {
+            card.style.transform = '';
+          });
+        });
+      }
+
+      /* ======================================================================
+         8. УНИВЕРСАЛЬНАЯ СИСТЕМА МОДАЛЬНЫХ ОКОН (MODAL / IOS BOTTOM SHEET)
+         ====================================================================== */
+      const modalBackdrop = document.getElementById('modalBackdrop');
+      const modalCloseBtn = document.getElementById('modalCloseBtn');
+      const modalEyebrow = document.getElementById('modalEyebrow');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalMeta = document.getElementById('modalMeta');
+      const modalText = document.getElementById('modalText');
+      const modalActions = document.getElementById('modalActions');
+
+      const servicesData = [
+        { index: '01', title: 'Маникюр без покрытия', price: '1 000 ₽', time: '~1 ч' },
+        { index: '02', title: 'Маникюр с однотонным покрытием', price: '2 100 ₽', time: '~1,5–2 ч' },
+        { index: '03', title: 'Наращивание с однотонным покрытием', price: '2 700 ₽', time: '~2–3 ч' }
+      ];
+
+      function buildContactButtonsHtml() {
+        return (
+          '<a href="' + TG_URL + '" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sheen btn--full">Написать в Telegram</a>' +
+          '<a href="' + MAX_URL + '" target="_blank" rel="noopener noreferrer" class="btn btn--glass btn--full" data-max-link>Написать в Max</a>' +
+          '<a href="tel:+79692841450" class="btn btn--glass btn--full">Позвонить: ' + PHONE_DISPLAY + '</a>'
+        );
+      }
+
+      function openModal({ eyebrow, title, metaHtml, text, buttonsHtml }) {
+        if (!modalBackdrop) return;
+        modalEyebrow.textContent = eyebrow;
+        modalTitle.textContent = title;
+        if (modalMeta) modalMeta.innerHTML = metaHtml || '';
+        modalText.textContent = text;
+        modalActions.innerHTML = buttonsHtml;
+
+        modalBackdrop.classList.add('is-open');
+        modalBackdrop.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('modal-open');
+        modalCloseBtn && modalCloseBtn.focus();
+      }
+
+      function closeModal() {
+        if (!modalBackdrop || !modalBackdrop.classList.contains('is-open')) return;
+        modalBackdrop.classList.remove('is-open');
+        modalBackdrop.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('modal-open');
+      }
+
+      function openContactModal() {
+        openModal({
+          eyebrow: 'Vn_nails • По предварительной записи',
+          title: 'Связаться с Vn_nails',
+          metaHtml: '',
+          text: 'Выберите удобный канал связи для записи в студию по адресу г. Клин, ул. Чайковского, 25/1.',
+          buttonsHtml: buildContactButtonsHtml()
+        });
+      }
+
+      function openServiceModal(id) {
+        const service = servicesData[id];
+        if (!service) return;
+        const metaHtml =
+          '<span class="service-card__price">' + service.price + '</span>' +
+          '<span class="service-card__time">' + service.time + ' (ориентировочно)</span>';
+
+        openModal({
+          eyebrow: 'Услуга ' + service.index + ' • Vn_nails',
+          title: service.title,
+          metaHtml: metaHtml,
+          text: 'Дополнительно можно сделать дизайн — 50 ₽ за 1 ноготь. Студия находится по адресу г. Клин, ул. Чайковского, 25/1, приём ведётся по предварительной записи.',
+          buttonsHtml: buildContactButtonsHtml()
+        });
+      }
+
+      document.querySelectorAll('[data-open-contact]').forEach((btn) => {
+        btn.addEventListener('click', openContactModal);
+      });
+
+      document.querySelectorAll('[data-service-id]').forEach((card) => {
+        card.addEventListener('click', () => {
+          openServiceModal(Number(card.getAttribute('data-service-id')));
+        });
+      });
+
+      modalCloseBtn && modalCloseBtn.addEventListener('click', closeModal);
+      modalBackdrop && modalBackdrop.addEventListener('click', (e) => {
+        if (e.target === modalBackdrop) closeModal();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeModal();
+          setDrawerOpen(false);
+        }
+      });
+
+      /* ======================================================================
+         9. ИНТЕРАКТИВНЫЙ ГИД «СПОСОБЫ ЗАПИСИ» (SPLIT-ПЕРЕКЛЮЧАТЕЛЬ)
+         ====================================================================== */
+      const bookingTabs = Array.from(document.querySelectorAll('.booking-tab'));
+      const bookingIndicator = document.getElementById('bookingIndicator');
+      const bookingContent = document.getElementById('bookingContent');
+      const channelBadge = document.getElementById('channelBadge');
+      const channelContactWrap = document.getElementById('channelContactWrap');
+      const channelDesc = document.getElementById('channelDesc');
+      const channelActions = document.getElementById('channelActions');
+      const channelArt = document.getElementById('channelArt');
+
+      const channelsData = {
+        phone: {
+          badge: '01 / Телефон',
+          contactHtml: '<a href="tel:+79692841450" class="booking-panel__phone">' + PHONE_DISPLAY + '</a>',
+          desc: 'Позвоните напрямую, чтобы согласовать удобный день и время визита.',
+          actions:
+            '<a href="tel:+79692841450" class="btn btn--primary btn--sheen">Позвонить сейчас</a>' +
+            '<button type="button" class="btn btn--glass" data-copy="' + PHONE_DISPLAY + '" data-toast="Номер ' + PHONE_DISPLAY + ' скопирован">Скопировать номер</button>',
+          svg:
+            '<svg width="132" height="132" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' +
+              '<circle cx="60" cy="60" r="48" stroke-dasharray="4 6" opacity="0.45"/>' +
+              '<path d="M44 36H52L56 48L49 53C52.5 60.5 59.5 67.5 67 71L72 64L84 68V76C84 80 80.5 83 76.5 82.5C54 79.5 40.5 66 37.5 43.5C37 39.5 40 36 44 36Z"/>' +
+            '</svg>'
+        },
+        telegram: {
+          badge: '02 / Telegram',
+          contactHtml: '<div class="booking-panel__heading">Личные сообщения в Telegram</div>',
+          desc: 'Напишите напрямую в Telegram с телефона или компьютера, чтобы подобрать удобный день и время визита.',
+          actions:
+            '<a href="' + TG_URL + '" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sheen">Написать в Telegram</a>',
+          svg:
+            '<svg width="132" height="132" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' +
+              '<circle cx="60" cy="60" r="48" stroke-dasharray="4 6" opacity="0.45"/>' +
+              '<path d="M84 38L34 58L52 64L76 46L58 68L72 80L84 38Z"/>' +
+            '</svg>'
+        },
+        max: {
+          badge: '03 / Мессенджер Max',
+          contactHtml:
+            '<div class="booking-panel__heading">Запись в мессенджере Max</div>' +
+            '<a href="' + MAX_URL + '" target="_blank" rel="noopener noreferrer" class="booking-panel__subphone" data-max-link>' + PHONE_DISPLAY + '</a>',
+          desc: 'Перейдите в мессенджер Max, чтобы записаться или задать вопросы — номер телефона автоматически скопируется для быстрого поиска контакта.',
+          actions:
+            '<a href="' + MAX_URL + '" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sheen" data-max-link>Перейти в Max</a>' +
+            '<button type="button" class="btn btn--glass" data-copy="' + PHONE_DISPLAY + '" data-toast="Номер ' + PHONE_DISPLAY + ' скопирован">Скопировать номер</button>',
+          svg:
+            '<svg width="132" height="132" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' +
+              '<circle cx="60" cy="60" r="48" stroke-dasharray="4 6" opacity="0.45"/>' +
+              '<path d="M36 46C36 40.5 40.5 36 46 36H74C79.5 36 84 40.5 84 46V68C84 73.5 79.5 78 74 78H52L38 86V76.5C36.7 74.1 36 71.2 36 68V46Z"/>' +
+              '<circle cx="51" cy="57" r="2.2"/><circle cx="60" cy="57" r="2.2"/><circle cx="69" cy="57" r="2.2"/>' +
+            '</svg>'
+        }
+      };
+
+      function positionBookingIndicator(activeTab) {
+        if (!bookingIndicator || !activeTab) return;
+        const isRow = window.innerWidth <= 1024;
+        if (isRow) {
+          bookingIndicator.style.width = activeTab.offsetWidth + 'px';
+          bookingIndicator.style.height = activeTab.offsetHeight + 'px';
+          bookingIndicator.style.right = 'auto';
+          bookingIndicator.style.transform = 'translate3d(' + (activeTab.offsetLeft - 10) + 'px, 0, 0)';
+        } else {
+          bookingIndicator.style.width = 'auto';
+          bookingIndicator.style.right = '10px';
+          bookingIndicator.style.height = activeTab.offsetHeight + 'px';
+          bookingIndicator.style.transform = 'translate3d(0, ' + (activeTab.offsetTop - 10) + 'px, 0)';
+        }
+      }
+
+      function selectChannel(key) {
+        const data = channelsData[key];
+        if (!data) return;
+
+        bookingTabs.forEach((tab) => {
+          const active = tab.getAttribute('data-channel') === key;
+          tab.classList.toggle('is-active', active);
+          tab.setAttribute('aria-selected', String(active));
+          if (active) positionBookingIndicator(tab);
+        });
+
+        bookingContent.classList.add('is-switching');
+        channelArt.classList.add('is-switching');
+
+        setTimeout(() => {
+          channelBadge.textContent = data.badge;
+          if (channelContactWrap) channelContactWrap.innerHTML = data.contactHtml;
+          channelDesc.textContent = data.desc;
+          channelActions.innerHTML = data.actions;
+          channelArt.innerHTML = data.svg;
+          bookingContent.classList.remove('is-switching');
+          channelArt.classList.remove('is-switching');
+        }, 180);
+      }
+
+      bookingTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          selectChannel(tab.getAttribute('data-channel'));
+        });
+      });
+
+      const refreshBookingIndicator = () => {
+        const active = document.querySelector('.booking-tab.is-active') || bookingTabs[0];
+        positionBookingIndicator(active);
+      };
+
+      window.addEventListener('resize', refreshBookingIndicator, { passive: true });
+      refreshBookingIndicator();
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(refreshBookingIndicator);
+      }
+
+      /* ======================================================================
+         10. ПЛАВНЫЕ АККОРДЕОНЫ FAQ (АВТО-СВОРАЧИВАНИЕ ПРЕДЫДУЩЕГО)
+         ====================================================================== */
+      const faqItems = Array.from(document.querySelectorAll('.faq-item'));
+
+      faqItems.forEach((item) => {
+        const trigger = item.querySelector('.faq-trigger');
+        if (!trigger) return;
+
+        trigger.addEventListener('click', () => {
+          const isCurrentlyOpen = item.classList.contains('is-open');
+
+          faqItems.forEach((other) => {
+            other.classList.remove('is-open');
+            const otherBtn = other.querySelector('.faq-trigger');
+            otherBtn && otherBtn.setAttribute('aria-expanded', 'false');
+          });
+
+          if (!isCurrentlyOpen) {
+            item.classList.add('is-open');
+            trigger.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
